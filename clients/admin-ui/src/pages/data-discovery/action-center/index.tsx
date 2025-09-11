@@ -1,14 +1,12 @@
 import {
   AntButton as Button,
   AntDivider as Divider,
-  AntFlex as Flex,
   AntList as List,
   useToast,
 } from "fidesui";
 import NextLink from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
-import { DebouncedSearchInput } from "~/features/common/DebouncedSearchInput";
 import Layout from "~/features/common/Layout";
 import { ACTION_CENTER_ROUTE } from "~/features/common/nav/routes";
 import PageHeader from "~/features/common/PageHeader";
@@ -39,7 +37,7 @@ const ActionCenterPage = () => {
     setTotalPages,
     resetPageIndexToDefault,
   } = useServerSidePagination();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery] = useState("");
   const { data: appConfig, isLoading: isConfigLoading } =
     useGetConfigurationSettingsQuery({
       api_set: false,
@@ -129,14 +127,7 @@ const ActionCenterPage = () => {
 
   return (
     <Layout title="Action center">
-      <PageHeader
-        heading="Action center"
-        breadcrumbItems={[{ title: "All activity" }]}
-      />
-
-      <Flex className="justify-between py-6">
-        <DebouncedSearchInput value={searchQuery} onChange={setSearchQuery} />
-      </Flex>
+      <PageHeader heading="Action center" />
 
       <List
         loading={isLoading}
